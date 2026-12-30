@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>وقار · لطافة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Tajawal:wght@500&family=Playfair+Display:wght@500&family=Marcellus&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0B1F21;--bg2:#0F2A2D;--deep:#061314;--ink:#EFE6DD;--mute:#9DB3B1;--acc:#D8C3AE}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--deep);color:var(--ink);font-family:Cairo,sans-serif;-webkit-font-smoothing:antialiased}
+body{overflow-x:hidden}
+#bgx{position:fixed;inset:0;background:radial-gradient(120% 70% at 50% 58%,#143a3e 0%,var(--bg) 45%,var(--deep) 100%);z-index:0}
+#c{position:fixed;inset:0;width:100%;height:100%;z-index:1;display:block}
+#track{position:relative;height:1100vh;z-index:2;pointer-events:none}
+.top{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:16px 20px;z-index:5}
+.logo{display:flex;flex-direction:column;align-items:flex-start;line-height:1}
+.logo b{font-family:Tajawal;font-weight:500;font-size:20px;color:var(--acc)}
+.logo i{font-style:normal;font-family:'Playfair Display';font-size:8px;letter-spacing:.35em;color:var(--acc);margin-top:3px}
+.top a{pointer-events:auto;font-size:13px;color:var(--ink);text-decoration:none;border:1px solid rgba(216,195,174,.45);padding:7px 16px;border-radius:30px}
+.ch{position:fixed;left:0;right:0;top:12vh;padding:0 26px;z-index:4;opacity:0;transition:none;pointer-events:none;text-align:right}
+.ey{font-family:Marcellus;font-size:11px;letter-spacing:.32em;color:var(--acc);direction:ltr;text-align:right;display:block;margin-bottom:10px}
+.ch h1{font-size:64px;font-weight:800;line-height:1.1}
+.ch h2{font-size:31px;font-weight:800;line-height:1.35}
+.ch h2 em{font-style:normal;color:var(--acc)}
+.ch p{font-size:15px;line-height:1.9;color:var(--mute);margin-top:10px;max-width:420px}
+.hint{position:fixed;bottom:34px;left:0;right:0;text-align:center;font-size:13px;color:var(--mute);z-index:4}
+.hint:after{content:"";display:block;width:1px;height:34px;margin:10px auto 0;background:linear-gradient(var(--acc),transparent);animation:hb 1.8s infinite}
+@keyframes hb{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.lab{position:fixed;z-index:4;font-size:12px;color:var(--ink);white-space:nowrap;opacity:0;pointer-events:none;display:flex;align-items:center;gap:8px;left:0;top:0}
+.lab:before{content:"";width:34px;height:1px;background:var(--acc)}
+.lab span{border:1px solid rgba(216,195,174,.4);padding:4px 10px;border-radius:20px;background:rgba(6,19,20,.55);backdrop-filter:blur(4px)}
+.cname{margin-top:16px;display:flex;gap:10px;align-items:center}
+.cname .d{width:12px;height:12px;border-radius:50%;border:1px solid var(--acc);opacity:.45}
+.cname .d.on{opacity:1;transform:scale(1.25)}
+.cname b{font-weight:600;font-size:16px;margin-right:8px}
+.prog{position:fixed;bottom:0;left:0;right:0;height:3px;z-index:6;display:flex;gap:4px;padding:0 20px 14px}
+.prog i{flex:1;height:2px;background:rgba(216,195,174,.18);border-radius:2px;overflow:hidden}
+.prog i u{display:block;height:100%;width:0;background:var(--acc)}
+.buy{position:fixed;left:0;right:0;bottom:0;z-index:7;padding:26px 24px 34px;background:linear-gradient(transparent,rgba(6,19,20,.96) 16%);opacity:0;pointer-events:none;text-align:center}
+.buy.on{pointer-events:auto}
+.buy .pr{font-size:40px;font-weight:800}
+.buy .pr small{font-size:16px;font-weight:600;color:var(--mute)}
+.buy .tm{font-size:13px;color:var(--mute);margin-top:2px}
+.sw{display:flex;justify-content:center;gap:14px;margin:16px 0 4px}
+.sw button{width:34px;height:34px;border-radius:50%;border:2px solid transparent;cursor:pointer;outline:none;box-shadow:0 0 0 1px rgba(216,195,174,.5)}
+.sw button.on{border-color:var(--deep);box-shadow:0 0 0 2px var(--acc)}
+.swn{font-size:13px;color:var(--ink);min-height:20px}
+.bt{display:block;margin:14px auto 0;max-width:420px;background:var(--acc);color:#0B1F21;text-decoration:none;font-weight:800;font-size:17px;padding:15px;border-radius:40px}
+.buy .gf{font-size:13px;color:var(--ink);margin-top:14px}
+.buy .gf2,.buy .dl{font-size:12px;color:var(--mute);margin-top:4px}
+#load{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;background:var(--deep);transition:opacity .6s}
+#load b{font-family:Tajawal;font-weight:500;color:var(--acc);font-size:26px;letter-spacing:.02em}
+@media(min-width:900px){.ch{right:8vw;left:auto;width:520px;top:30vh}.ch h1{font-size:96px}.ch h2{font-size:44px}.buy{left:auto;right:6vw;width:460px;bottom:8vh;background:rgba(6,19,20,.7);border-radius:24px;border:1px solid rgba(216,195,174,.2)}}
+</style>
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+</head>
+<body>
+<div id="load"><b>لطافة</b></div>
+<div id="bgx"></div>
+<canvas id="c"></canvas>
+<div class="top"><div class="logo"><b>لطافة</b><i>LATAFA</i></div><a href="https://latafastore.online/ساعة-رجالية-مربعة-بسوار-جلد/p2047600234" target="_top">اطلبها</a></div>
+
+<section class="ch" data-a="0" data-b=".075"><span class="ey">WAQAR · ٠١</span><h1>وقار</h1><p style="font-size:18px;color:var(--ink)">ساعة تقول عنه قبل لا يتكلم.</p></section>
+<section class="ch" data-a=".1" data-b=".22"><span class="ey">THE LOOK · ٠٢</span><h2>فيه أشياء<br>ما تحتاج <em>ترفع صوتها.</em></h2><p>تكفي نظرة… وتعرف.</p></section>
+<section class="ch" data-a=".3" data-b=".54"><span class="ey">PIECE BY PIECE · ٠٣</span><h2>قطعة… <em>قطعة.</em></h2><p>الزجاج، العقارب، الوجه، الإطار. كل جزء في مكانه بالضبط، وماكينتها يابانية.</p></section>
+<section class="ch" data-a=".57" data-b=".66"><span class="ey">THE DETAILS · ٠٤</span><h2>تاج على اليمين،<br>و<em>تاريخ يومك</em> تحت.</h2><p>تفاصيل صغيرة… بس هي اللي تفرق.</p></section>
+<section class="ch" data-a=".68" data-b=".77"><span class="ey">THE STRAP · ٠٥</span><h2>سوار جلد<br>بخياطة <em>واضحة.</em></h2><p>يمشي مع الثوب… ومع البدلة.</p></section>
+<section class="ch" data-a=".8" data-b=".93"><span class="ey">THREE COLOURS · ٠٦</span><h2>ثلاث ألوان،<br><em>نفس الهيبة.</em></h2><div class="cname"><span class="d"></span><span class="d"></span><span class="d"></span><b id="cn">أسود</b></div></section>
+
+<div class="lab" id="l0"><span>الزجاج</span></div>
+<div class="lab" id="l1"><span>العقارب</span></div>
+<div class="lab" id="l2"><span>الوجه</span></div>
+<div class="lab" id="l3"><span>الإطار</span></div>
+<div class="lab" id="l4"><span>الغطاء الخلفي</span></div>
+
+<div class="hint" id="hint">انزل… وشوفها عن قرب</div>
+<div class="prog" id="prog"><i><u></u></i><i><u></u></i><i><u></u></i><i><u></u></i><i><u></u></i><i><u></u></i><i><u></u></i></div>
+
+<div class="buy" id="buy">
+<div class="pr">٢٤٩ <small>ريال</small></div>
+<div class="tm">أو قسّمها على ٤ دفعات بـ ٦٢٫٢٥ مع تمارا</div>
+<div class="sw"><button data-c="0" style="background:#141516" aria-label="أسود"></button><button data-c="1" style="background:linear-gradient(135deg,#e3e6e8 50%,#141516 50%)" aria-label="فضي بوجه أسود"></button><button data-c="2" style="background:linear-gradient(135deg,#e3e6e8 50%,#f4f4f2 50%)" aria-label="فضي بوجه أبيض"></button></div>
+<div class="swn" id="swn">أسود</div>
+<a class="bt" href="https://latafastore.online/ساعة-رجالية-مربعة-بسوار-جلد/p2047600234" target="_top">اختر لونك واطلبها</a>
+<div class="gf">هدية له… أو لك، تستاهلها</div>
+<div class="gf2">كرت إهداء باسمه يوصل على الواتساب، اكتب اسمه في الملاحظة</div>
+<div class="dl">جدة ومكة خلال ٢ إلى ٤ أيام · شحن مجاني فوق ١٩٩</div>
+</div>
+<div id="track"></div>
+
+<script type="module">
+import * as T from 'three';
+import {RoomEnvironment} from './lib/RoomEnvironment.js';
+
+const cv=document.getElementById('c');
+const R=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2));
+R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.05;R.outputColorSpace=T.SRGBColorSpace;
+const S=new T.Scene();
+const C=new T.PerspectiveCamera(28,1,.1,100);
+const pm=new T.PMREMGenerator(R);
+S.environment=pm.fromScene(new RoomEnvironment(),.035).texture;
+const key=new T.DirectionalLight(0xfff1e2,2.2);key.position.set(3,4,6);S.add(key);
+const rim=new T.DirectionalLight(0x9fe0dc,1.6);rim.position.set(-5,1,-3);S.add(rim);
+
+const COLORS=[
+ {name:'أسود',caseC:0x15171a,rough:.16,dial:'#0d0e10',ink:'#b9bec4',hand:0xc9ced4},
+ {name:'فضي بوجه أسود',caseC:0xdfe2e5,rough:.12,dial:'#0d0e10',ink:'#c3c8ce',hand:0xdfe3e7},
+ {name:'فضي بوجه أبيض',caseC:0xdfe2e5,rough:.12,dial:'#e9e9e6',ink:'#8d9298',hand:0xa8adb3}
+];
+
+/* ---------- shapes ---------- */
+function cushion(w,h,r,bulge){ // rounded square with slightly bulging sides
+ const s=new T.Shape(),x=w/2,y=h/2;
+ s.moveTo(-x+r,-y);
+ s.quadraticCurveTo(0,-y-bulge,x-r,-y);s.quadraticCurveTo(x,-y,x,-y+r);
+ s.quadraticCurveTo(x+bulge,0,x,y-r);s.quadraticCurveTo(x,y,x-r,y);
+ s.quadraticCurveTo(0,y+bulge,-x+r,y);s.quadraticCurveTo(-x,y,-x,y-r);
+ s.quadraticCurveTo(-x-bulge,0,-x,-y+r);s.quadraticCurveTo(-x,-y,-x+r,-y);
+ return s;
+}
+function ext(shape,depth,bevel,mat,seg=48){
+ const g=new T.ExtrudeGeometry(shape,{depth,bevelEnabled:true,bevelThickness:bevel,bevelSize:bevel,bevelSegments:8,curveSegments:seg});
+ g.translate(0,0,-depth/2);return new T.Mesh(g,mat);
+}
+
+/* ---------- materials ---------- */
+const caseM=new T.MeshPhysicalMaterial({color:COLORS[0].caseC,metalness:1,roughness:.16,clearcoat:1,clearcoatRoughness:.08});
+const handM=new T.MeshStandardMaterial({color:COLORS[0].hand,metalness:1,roughness:.22});
+const glassM=new T.MeshPhysicalMaterial({color:0xffffff,metalness:0,roughness:.02,transparent:true,opacity:.12,envMapIntensity:2.5,clearcoat:1,side:T.DoubleSide,depthWrite:false});
+const backM=new T.MeshStandardMaterial({color:0x1a1c1f,metalness:1,roughness:.35});
+
+/* dial texture */
+const dc=document.createElement('canvas');dc.width=dc.height=1024;const dctx=dc.getContext('2d');
+const dialTex=new T.CanvasTexture(dc);dialTex.colorSpace=T.SRGBColorSpace;dialTex.anisotropy=8;
+function drawDial(col){
+ const g=dctx,W=1024,c=W/2;g.clearRect(0,0,W,W);
+ const rg=g.createRadialGradient(c*.8,c*.7,40,c,c,c);
+ const lite=col.dial!=='#0d0e10';
+ rg.addColorStop(0,lite?'#fbfbf9':'#1c1f22');rg.addColorStop(1,col.dial);
+ g.fillStyle=rg;g.beginPath();g.arc(c,c,c,0,7);g.fill();
+ // fine sunburst
+ g.save();g.translate(c,c);g.globalAlpha=lite?.05:.07;
+ for(let i=0;i<360;i++){g.rotate(Math.PI/180);g.fillStyle=i%2?'#fff':'#000';g.fillRect(0,-1,c,2)}
+ g.restore();g.globalAlpha=1;
+ g.save();g.translate(c,c);g.fillStyle=col.ink;
+ for(let i=0;i<12;i++){ if(i===6){g.rotate(Math.PI/6);continue}
+  g.save();g.rotate(i*Math.PI/6);g.fillRect(-4,-c*.9,8,c*.13);g.restore();}
+ g.restore();
+ // date window at 6
+ const d=new Date().getDate();
+ g.fillStyle=lite?'#c9c9c6':'#2a2d31';g.fillRect(c-38,c+c*.52,76,62);
+ g.fillStyle='#f6f6f4';g.fillRect(c-33,c+c*.52+5,66,52);
+ g.fillStyle='#111';g.font='600 40px Cairo, Arial';g.textAlign='center';g.textBaseline='middle';
+ g.fillText(String(d),c,c+c*.52+33);
+ g.fillStyle=col.ink;g.font='22px Arial';
+ g.fillText('JAPAN',c-c*.32,c+c*.8);g.fillText('MOVT',c+c*.32,c+c*.8);
+ dialTex.needsUpdate=true;
+}
+const dialM=new T.MeshStandardMaterial({map:dialTex,metalness:.25,roughness:.45});
+
+/* strap texture */
+const sc=document.createElement('canvas');sc.width=256;sc.height=1024;const sx=sc.getContext('2d');
+sx.fillStyle='#121212';sx.fillRect(0,0,256,1024);
+const id=sx.getImageData(0,0,256,1024);for(let i=0;i<id.data.length;i+=4){const n=(Math.random()*14)|0;id.data[i]+=n;id.data[i+1]+=n;id.data[i+2]+=n}sx.putImageData(id,0,0);
+sx.strokeStyle='#3a3a3a';sx.lineWidth=5;sx.setLineDash([16,10]);
+sx.beginPath();sx.moveTo(22,0);sx.lineTo(22,1024);sx.moveTo(234,0);sx.lineTo(234,1024);
+sx.moveTo(22,840);sx.lineTo(234,840);sx.moveTo(22,900);sx.lineTo(234,900);sx.stroke();
+const strapTex=new T.CanvasTexture(sc);strapTex.colorSpace=T.SRGBColorSpace;
+const strapM=new T.MeshStandardMaterial({map:strapTex,color:0x8a8a8a,roughness:.62,metalness:0});
+const strapSide=new T.MeshStandardMaterial({color:0x0c0c0c,roughness:.8});
+
+/* ---------- build watch ---------- */
+const watch=new T.Group();S.add(watch);
+const P={};
+const CW=2.3;
+// case with round opening
+const cs=cushion(CW,CW,.62,.07);const hole=new T.Path();hole.absarc(0,0,1.0,0,Math.PI*2,true);cs.holes.push(hole);
+P.case=new T.Group();
+const caseMesh=ext(cs,.36,.09,caseM,64);P.case.add(caseMesh);
+// polished bezel ring
+const ring=new T.Mesh(new T.TorusGeometry(1.02,.045,24,128),caseM);ring.position.z=.26;P.case.add(ring);
+// lugs
+// crown
+const crown=new T.Group();
+const cr=new T.Mesh(new T.CylinderGeometry(.11,.11,.2,28),caseM);cr.rotation.z=Math.PI/2;crown.add(cr);
+const st=new T.Mesh(new T.CylinderGeometry(.05,.05,.12,16),caseM);st.rotation.z=Math.PI/2;st.position.x=-.12;crown.add(st);
+crown.position.set(1.3,0,0);P.case.add(crown);
+watch.add(P.case);
+// caseback
+P.back=ext(cushion(2.05,2.05,.55,.05),.06,.03,backM);P.back.position.z=-.25;watch.add(P.back);
+// dial
+P.dial=new T.Mesh(new T.CircleGeometry(1.0,96),dialM);P.dial.position.z=.05;watch.add(P.dial);
+// hands
+function handShape(len,w,tail){const s=new T.Shape();s.moveTo(-w/2,-tail);s.lineTo(w/2,-tail);s.lineTo(w*.3,len);s.lineTo(-w*.3,len);s.closePath();
+ const g=new T.ExtrudeGeometry(s,{depth:.01,bevelEnabled:false});return new T.Mesh(g,handM)}
+P.hands=new T.Group();
+const hH=handShape(.55,.055,.08),hM=handShape(.84,.04,.1),hS=handShape(.9,.012,.2);
+hH.position.z=.0;hM.position.z=.015;hS.position.z=.03;
+const cap=new T.Mesh(new T.CylinderGeometry(.045,.045,.03,24),handM);cap.rotation.x=Math.PI/2;cap.position.z=.04;
+P.hands.add(hH,hM,hS,cap);P.hands.position.z=.08;watch.add(P.hands);
+// glass
+P.glass=new T.Mesh(new T.CylinderGeometry(1.0,1.0,.04,96),glassM);P.glass.rotation.x=Math.PI/2;P.glass.position.z=.22;watch.add(P.glass);
+// straps (bent)
+function strap(dir){
+ const L=2.1,Wd=1.12,Th=.11,g=new T.BoxGeometry(Wd,L,Th,1,60,1);
+ const pos=g.attributes.position,Rr=3.6;
+ for(let i=0;i<pos.count;i++){
+  let x=pos.getX(i),y=pos.getY(i)+L/2,z=pos.getZ(i); // y 0..L
+  const taper=1-.12*(y/L);x*=taper;
+  const a=y/Rr,rr=Rr-z;
+  pos.setXYZ(i,x,rr*Math.sin(a),(-(Rr-rr*Math.cos(a)))-.06);
+ }
+ g.computeVertexNormals();
+ const m=new T.Mesh(g,[strapSide,strapSide,strapSide,strapSide,strapM,strapSide]);
+ const grp=new T.Group();grp.add(m);grp.position.y=dir*1.22;if(dir<0)grp.rotation.z=Math.PI;return grp;
+}
+P.s1=strap(1);P.s2=strap(-1);watch.add(P.s1,P.s2);
+const base={};for(const k in P)base[k]=P[k].position.clone();
+
+/* ---------- colours ---------- */
+let curC=-1;
+function setColor(i){ if(i===curC)return;curC=i;const c=COLORS[i];
+ caseM.color.setHex(c.caseC);caseM.roughness=c.rough;handM.color.setHex(c.hand);
+ backM.color.setHex(i?0xcfd2d5:0x1a1c1f);drawDial(c);
+ document.getElementById('cn').textContent=c.name;document.getElementById('swn').textContent=c.name;
+ document.querySelectorAll('.cname .d').forEach((d,j)=>d.classList.toggle('on',j===i));
+ document.querySelectorAll('.sw button').forEach((d,j)=>d.classList.toggle('on',j===i));
+}
+setColor(0);
+let manual=-1;
+document.querySelectorAll('.sw button').forEach(b=>b.addEventListener('click',()=>{manual=+b.dataset.c;setColor(manual)}));
+
+/* ---------- scroll choreography ---------- */
+// [p, rotX, rotY, rotZ, camDist, explode, liftY]
+const K=[
+ [0.00, .22,-.72,-.12, 10.5,0, .15],
+ [0.08, .30,-.35,-.05, 9.0,0, .0],
+ [0.16, .02, .00, .00, 6.6,0,-.05],
+ [0.24, .00, .05, .00, 4.4,0,-.05],
+ [0.31, .50,-.80,-.10, 9.6,0, .0],
+ [0.40, .52,-.85,-.10, 10.4,1, .0],
+ [0.52, .40,-1.15,-.06,10.4,1, .0],
+ [0.58, .10, 1.25, .00, 7.2,0,-.1],
+ [0.65, .05, 1.10, .00, 6.0,0,-.1],
+ [0.70, 1.05, .15, .00, 9.5,0, .1],
+ [0.77, .95,-.10, .00, 9.0,0, .1],
+ [0.81, .12,-.45,-.08, 10.4,0, .0],
+ [0.93, .12, .45, .06, 10.4,0, .0],
+ [1.00, .15,-.30,-.05, 13.5,0, 1.1]
+];
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+function sample(p){
+ let i=0;while(i<K.length-2&&p>K[i+1][0])i++;
+ const a=K[i],b=K[i+1],t=ease(Math.min(1,Math.max(0,(p-a[0])/(b[0]-a[0]))));
+ return a.map((v,j)=>v+(b[j]-v)*t);
+}
+const chs=[...document.querySelectorAll('.ch')];
+const labs=[0,1,2,3,4].map(i=>document.getElementById('l'+i));
+const labParts=['glass','hands','dial','case','back'];
+const bars=[...document.querySelectorAll('.prog u')];
+const marks=[0,.1,.3,.57,.68,.8,.95,1];
+const buy=document.getElementById('buy'),hint=document.getElementById('hint');
+let sp=0; // smoothed progress
+function prog(){const h=document.documentElement.scrollHeight-innerHeight;return h>0?Math.min(1,Math.max(0,scrollY/h)):0}
+function resize(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix()}
+addEventListener('resize',resize);resize();
+const v=new T.Vector3();
+const mobile=()=>innerWidth<900;
+
+function frame(now){
+ const tp=window.__P!=null?window.__P:prog();
+ sp+= (tp-sp)*(window.__P!=null?1:.09);
+ const p=sp,s=sample(p);
+ const t=now/1000;
+ watch.rotation.set(s[1]+Math.sin(t*.7)*.015,s[2]+Math.sin(t*.45)*.03,s[3]);
+ const e=s[5];
+ const off={glass:1.7,hands:1.15,dial:.6,case:0,back:-1.1};
+ for(const k in off){P[k].position.z=base[k].z+off[k]*e}
+ P.s1.position.y=base.s1.y+e*.9;P.s2.position.y=base.s2.y-e*.9;
+ P.s1.position.z=base.s1.z-e*.2;P.s2.position.z=base.s2.z-e*.2;
+ // camera: on mobile the watch sits low, text up top
+ const mob=mobile();
+ const dist=s[4]*(mob?1.12:1);
+ C.position.set(mob?0:-1.1,(mob?.8:0)+s[6]*-1,dist);C.lookAt(mob?0:-1.1,(mob?.8:0)*.9+s[6]*-1,0);
+ if(mob)watch.position.y=-.15;
+ // live time
+ const d=new Date(),sec=d.getSeconds()+d.getMilliseconds()/1000;
+ hS.rotation.z=-sec/60*Math.PI*2;hM.rotation.z=-(d.getMinutes()+sec/60)/60*Math.PI*2;hH.rotation.z=-((d.getHours()%12)+d.getMinutes()/60)/12*Math.PI*2;
+ // colours by scroll
+ if(manual<0||p<.8){ if(p<.8){manual=-1;setColor(0)} else setColor(p<.845?0:p<.89?1:2) }
+ // chapters
+ chs.forEach(el=>{const a=+el.dataset.a,b=+el.dataset.b,f=.025;
+  let o=Math.min(1,(p-a)/f+ (a===0?1:0),(b-p)/f);o=Math.max(0,Math.min(1,o));
+  el.style.opacity=o;el.style.transform=`translateY(${(1-o)*18}px)`});
+ hint.style.opacity=Math.max(0,1-p*30);
+ const bo=Math.max(0,Math.min(1,(p-.94)/.03));buy.style.opacity=bo;buy.classList.toggle('on',bo>.5);
+ // labels
+ const lo=Math.max(0,Math.min(1,(e-.75)/.25));
+ labParts.forEach((k,i)=>{P[k].getWorldPosition(v);v.x+= .95;v.project(C);
+  const x=(v.x*.5+.5)*innerWidth,y=(-v.y*.5+.5)*innerHeight;
+  labs[i].style.opacity=lo;labs[i].style.transform=`translate(${x}px,${y}px) translateY(-50%)`});
+ // progress bars
+ bars.forEach((b,i)=>{const a=marks[i],z=marks[i+1];b.style.width=Math.max(0,Math.min(1,(p-a)/(z-a)))*100+'%'});
+ R.render(S,C);
+ requestAnimationFrame(frame);
+}
+document.fonts.ready.then(()=>{drawDial(COLORS[curC]);});
+requestAnimationFrame(t=>{frame(t);const l=document.getElementById('load');l.style.opacity=0;setTimeout(()=>l.remove(),700)});
+</script>
+</body>
+</html>
